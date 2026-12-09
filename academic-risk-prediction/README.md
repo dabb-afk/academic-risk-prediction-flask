@@ -2,11 +2,7 @@
 
 A Flask-based web application for the CS 105 Student Academic Risk Prediction project. It uses the project's existing saved Logistic Regression pipeline and prediction logic; it does not retrain or replace the model.
 
-## Technology
-- Python + Flask (web server)
-- HTML, CSS, Jinja templates (interface)
-- Existing scikit-learn pipeline (`models/student_academic_risk_pipeline.joblib`)
-- Gunicorn (production server)
+
 
 ## Run locally (Windows PowerShell)
 
@@ -34,18 +30,7 @@ A Flask-based web application for the CS 105 Student Academic Risk Prediction pr
 
 6. Open http://127.0.0.1:5000 in your browser.
 
-## Deploy on Render
 
-1. Create a GitHub repository for this Flask project and upload all files in this folder.
-2. Sign in at https://render.com/ and choose **New + → Web Service**.
-3. Connect the GitHub repository.
-4. Use these settings:
-   - **Runtime:** Python 3
-   - **Build command:** `pip install -r requirements.txt`
-   - **Start command:** `gunicorn app:app`
-5. Deploy. Render will provide a public `onrender.com` URL.
-
-The included `render.yaml` also describes the service configuration.
 
 ## Important model compatibility note
 
