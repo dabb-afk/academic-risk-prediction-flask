@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="CS105 Student Academic Risk Prediction System"><title>{% block title %}Academic Risk Prediction{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">A</span><span>Academic<span class="brand-light">Insight</span><small>STUDENT RISK PREDICTION</small></span></a><nav><a class="{% if request.endpoint in ['index','predict'] %}active{% endif %}" href="{{ url_for('index') }}">Predict</a><a class="{% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">About the model</a></nav></header>
+<main class="container">{% block content %}{% endblock %}</main>
+<footer class="footer"><div>ACADEMIC INSIGHT <span>•</span> CS 105 FINAL PROJECT</div><p>Machine learning as an educational decision-support tool.</p></footer>
+</body></html>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">CS 105 • MACHINE LEARNING PROJECT</div>
+  <h1>Student Academic<br><span>Risk Prediction</span></h1>
+  <p class="hero-copy">Enter the student's academic and study information to estimate whether the profile resembles patterns labelled at risk in the training dataset.</p>
+  <div class="notice"><strong>Educational use only.</strong> {{ "Predictions are for educational purposes only and should not be used as the sole basis for actual academic decisions." }}</div>
+</section>
+<form class="prediction-form" action="{{ url_for('predict') }}" method="post">
+  {% if errors %}<div class="error-box"><strong>Please review these fields:</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+  <div class="form-heading"><div><div class="eyebrow">STUDENT PROFILE</div><h2>Student information</h2></div><span class="required-note">All fields required</span></div>
+  <div class="field-grid">
+    {% for name in features %}
+      <div class="field">
+        <label for="{{ name }}">{{ labels[name] }}</label>
+        {% if name in choices %}
+          <select id="{{ name }}" name="{{ name }}" required>
+            <option value="">Select {{ labels[name]|lower }}</option>
+            {% for option in choices[name] %}
+              <option value="{{ option }}" {% if values.get(name)|string == option|string %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+          </select>
+        {% elif name in limits %}
+          <input id="{{ name }}" name="{{ name }}" type="number" step="any" min="{{ limits[name][0] }}" max="{{ limits[name][1] }}" placeholder="{{ limits[name][0] }} – {{ limits[name][1] }}" value="{{ values.get(name, '') if values.get(name) is not none else '' }}" required>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="form-footer"><p>Check the information before generating a prediction.</p><button class="button primary" type="submit">Generate prediction <span>→</span></button></div>
+</form>
+{% endblock %}

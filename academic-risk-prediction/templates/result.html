@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Prediction result · Academic Insight{% endblock %}
+{% block content %}
+<div class="page-intro"><div class="eyebrow">PREDICTION COMPLETE</div><h1>Prediction <span>result</span></h1><p>Review the model's estimate and the factors that influenced its score.</p></div>
+<section class="result-card {% if label == 1 %}risk{% else %}safe{% endif %}">
+  <div class="result-top"><div><div class="eyebrow">MODEL CLASSIFICATION</div><h2>{% if label == 1 %}At Risk{% else %}Not At Risk{% endif %}</h2><p>{% if label == 1 %}This profile resembles students labelled at risk in the training data.{% else %}This profile resembles students labelled not at risk in the training data.{% endif %}</p></div><div class="result-icon">{% if label == 1 %}!{% else %}✓{% endif %}</div></div>
+  <div class="probability"><div><span>Estimated probability of being at risk</span><strong>{{ "%.1f"|format(probability*100) }}%</strong></div><div class="track"><span style="width: {{ probability*100 }}%"></span></div><small>The model classifies a profile as At Risk when this probability is above 50%.</small></div>
+</section>
+{% if label == 0 %}<div class="notice amber"><strong>Important:</strong> A Not At Risk result does not rule out risk. On the test set, the model missed many students who were actually at risk.</div>{% endif %}
+{% for warning in warnings %}<div class="notice amber">{{ warning }}</div>{% endfor %}
+<section class="panel"><div class="section-title"><div><div class="eyebrow">MODEL INTERPRETATION</div><h2>Why the model gave this result</h2></div></div><p class="muted">The five strongest input contributions relative to the average training student.</p>
+<div class="table-wrap"><table><thead><tr><th>Factor</th><th>Student's value</th><th>Effect on risk score</th><th>Strength</th></tr></thead><tbody>{% for factor in factors %}<tr><td>{{ factor.label }}</td><td>{{ factor.value }}</td><td><span class="tag {% if factor.positive %}tag-risk{% else %}tag-safe{% endif %}">{{ factor.direction }}</span></td><td>{{ factor.strength }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="footnote">These describe how the model calculates its score. They do not establish what causes academic risk.</p></section>
+<div class="notice"><strong>Reminder:</strong> This is an estimate based on synthetic data, not a certainty about a real student. Predictions must not be used as the sole basis for academic decisions.</div>
+<div class="actions"><a class="button primary" href="{{ url_for('index') }}">Make another prediction →</a><a class="button secondary" href="{{ url_for('about') }}">View model details</a></div>
+{% endblock %}
